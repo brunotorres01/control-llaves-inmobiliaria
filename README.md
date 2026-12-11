@@ -1,56 +1,56 @@
-# Controle de chaves de imóveis
+# Control de llaves de propiedades
 
-Sistema web para registrar empréstimos e devoluções de chaves em uma imobiliária, substituindo o controle em planilhas Excel. Desenvolvido para uso interno em uma rede com cerca de cinco computadores, com uma interface simples em espanhol.
+Sistema web para registrar préstamos y devoluciones de llaves en una inmobiliaria, reemplazando el control en planillas Excel. Desarrollado para uso interno en una red de unas cinco computadoras, con una interfaz simple en español.
 
-Versão atual: **0.3 — em desenvolvimento e validação**.
+Versión actual: **0.3 — en desarrollo y validación**.
 
 ## Funcionalidades
 
-- Quadro de chaves com número da posição, endereço, disponibilidade e busca enquanto se digita.
-- Cadastro, edição e retirada de chaves, preservando o histórico.
-- Controle de quantidades e de jogos independentes da mesma propriedade.
-- Empréstimos com identificação da pessoa e registro de quem entregou a chave.
-- Devoluções com identificação do funcionário que recebeu.
-- Mudança de posição e troca de números no quadro físico.
-- Histórico de empréstimos, devoluções e alterações administrativas.
-- Acesso por nome e senha, perfis de administrador e funcionário e opção de manter a sessão aberta.
-- Validação de documentos e telefones de diferentes países.
-- Exportação de histórico em CSV e cópias de segurança.
+- Tablero de llaves con número de posición, dirección, disponibilidad y búsqueda mientras se escribe.
+- Alta, edición y retiro de llaves, conservando el historial.
+- Control de cantidades y de juegos independientes de una misma propiedad.
+- Préstamos con identificación de la persona y registro de quién entregó la llave.
+- Devoluciones con identificación del funcionario que recibió la llave.
+- Cambio de ubicación e intercambio de números en el tablero físico.
+- Historial de préstamos, devoluciones y cambios administrativos.
+- Acceso con nombre y contraseña, perfiles de administrador y funcionario y opción de mantener la sesión abierta.
+- Validación de documentos y teléfonos de distintos países.
+- Exportación del historial en CSV y copias de seguridad.
 
-## Tecnologias
+## Tecnologías
 
-Python, Flask, Waitress e SQLite no servidor. HTML, CSS e JavaScript na interface, com recursos locais e sem dependência de bibliotecas visuais externas.
+Python, Flask, Waitress y SQLite en el servidor. HTML, CSS y JavaScript en la interfaz, con recursos locales y sin depender de bibliotecas visuales externas.
 
-A aplicação e o banco ficam na máquina central. As demais máquinas acessam pelo navegador; o arquivo do banco não é compartilhado diretamente pela rede.
+La aplicación y la base de datos se guardan en la computadora central. Las demás computadoras acceden desde el navegador; el archivo de la base de datos no se comparte directamente en la red.
 
-## Como testar no Windows
+## Cómo probar en Windows
 
-1. Instale Python 3.11 ou superior, de 64 bits, com a opção de adicionar ao PATH.
-2. Baixe o projeto e extraia os arquivos.
-3. Execute `PREPARAR.bat` para instalar as dependências. Esse passo precisa de Internet.
-4. Execute `INICIAR_PRUEBA.bat` e acesse `http://127.0.0.1:8080`.
-5. Crie o primeiro acesso na própria máquina. O modo de demonstração usa propriedades fictícias.
+1. Instalá Python 3.11 o posterior, de 64 bits, con la opción de agregarlo al PATH.
+2. Descargá el proyecto y extraé los archivos.
+3. Ejecutá `PREPARAR.bat` para instalar las dependencias. Este paso necesita Internet.
+4. Ejecutá `INICIAR_PRUEBA.bat` y abrí `http://127.0.0.1:8080`.
+5. Creá el primer acceso en la propia computadora. El modo de demostración usa propiedades ficticias.
 
-Depois da preparação, os recursos da aplicação funcionam localmente. O servidor precisa permanecer iniciado durante o uso.
+Después de la preparación, los recursos de la aplicación funcionan localmente. El servidor debe permanecer iniciado mientras se usa el sistema.
 
-Para instalação, atualização, rede, recuperação de acesso e restauração de backups, consulte o [guia de uso em espanhol](docs/GUIA_USO_ES.md).
+Para instalación, actualización, uso en red, recuperación de acceso y restauración de respaldos, consultá la [guía de uso](docs/GUIA_USO_ES.md).
 
-## Testes
+## Pruebas
 
-Com as dependências instaladas:
+Con las dependencias instaladas:
 
 ```sh
 python -m unittest discover -s tests -v
 node tests/test_validation_js.cjs
 ```
 
-A versão 0.3 passou em 35 testes Python e 23 casos dos validadores JavaScript no ambiente de desenvolvimento Linux. Consulte [VALIDACION.md](VALIDACION.md) para os cenários verificados e as verificações ainda pendentes.
+La versión 0.3 pasó 35 pruebas de Python y 23 casos de los validadores JavaScript en el entorno de desarrollo Linux. Consultá [VALIDACION.md](VALIDACION.md) para conocer los casos verificados y las comprobaciones pendientes.
 
-## Estado do projeto
+## Estado del proyecto
 
-Esta versão serve para demonstrar e validar o fluxo de trabalho. A migração definitiva da planilha, a avaliação com os funcionários e os testes de desempenho nos computadores da imobiliária ainda precisam ser concluídos. A implantação também prevê HTTPS interno, início automático e armazenamento externo dos backups.
+Esta versión permite demostrar y validar el circuito de trabajo. Quedan pendientes la migración definitiva de la planilla, la evaluación con los funcionarios y las pruebas de rendimiento en las computadoras de la inmobiliaria. La instalación también contempla HTTPS interno, inicio automático y almacenamiento externo de los respaldos.
 
-O repositório contém o código, o logo fornecido e a documentação. Planilhas de clientes, bancos de dados, senhas e arquivos gerados em execução não fazem parte da publicação.
+El repositorio contiene el código, el logo proporcionado y la documentación. Las planillas de clientes, bases de datos, contraseñas y archivos generados durante el uso no forman parte de la publicación.
 
 ## Autor
 
