@@ -1,0 +1,14 @@
+{% macro pagination(page,pages,total,endpoint,query='',state='') %}
+<div class="pagination"><span>{{ total }} registro{{ 's' if total!=1 }} · Página {{ page }} de {{ pages }}</span><div class="actions">
+{% if page>1 %}<a class="button secondary small" href="{{ url_for(endpoint,pagina=page-1,q=query,estado=state,desde=request.args.get('desde',''),hasta=request.args.get('hasta','')) }}">Anterior</a>{% endif %}
+{% if page<pages %}<a class="button secondary small" href="{{ url_for(endpoint,pagina=page+1,q=query,estado=state,desde=request.args.get('desde',''),hasta=request.args.get('hasta','')) }}">Siguiente</a>{% endif %}
+</div></div>
+{% endmacro %}
+{% macro movements(rows,show_return=false) %}
+<div class="table-scroll"><table><thead><tr><th>Llave</th><th>{{ 'Persona' if show_return else 'Quién la tiene' }}</th><th>Salida</th><th>{{ 'Devolución' if show_return else '' }}</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><span class="table-number">{{ '%02d'|format(row.current_position|default(row.position_snapshot)) }}</span><div class="cell-title">{{ row.current_address|default(row.address_snapshot) }}</div></td><td><strong>{{ row.borrower }}</strong><div class="muted">{{ row.phone }}</div></td>
+<td>{{ row.out_at|date }}<details class="movement-details"><summary>Detalles</summary><p>{{ document_labels.get(row.document_type,'Documento') }}: {{ row.document }}</p><p>{{ row.set_snapshot }}{% if row.pieces_snapshot %} · {{ row.pieces_snapshot }} llaves{% endif %}</p><p>Entregó: {{ row.out_name }}</p>{% if row.notes %}<p>Observación: {{ row.notes }}</p>{% endif %}{% if row.returned_at %}<p>Recibió: {{ row.return_name }}</p>{% if row.return_notes %}<p>Devolución: {{ row.return_notes }}</p>{% endif %}{% endif %}</details></td>
+<td>{% if show_return %}{% if row.returned_at %}<span class="badge available">Devuelta</span><div>{{ row.returned_at|date }}</div>{% else %}<span class="badge lent">Prestada</span><div><a href="{{ url_for('receive',lid=row.id) }}">Devolver</a></div>{% endif %}{% else %}<a class="button small" href="{{ url_for('receive',lid=row.id) }}">Devolver</a>{% endif %}</td></tr>
+{% else %}<tr><td colspan="4" class="empty">No hay movimientos.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endmacro %}
